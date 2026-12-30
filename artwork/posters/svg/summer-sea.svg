@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <defs>
+    
+  <linearGradient id="sm-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#409FDB"/><stop offset="0.55" stop-color="#9EDDF1"/><stop offset="1" stop-color="#FFF0CE"/>
+  </linearGradient>
+  <linearGradient id="sm-sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C9DBE"/><stop offset="0.45" stop-color="#1486B7"/><stop offset="1" stop-color="#0A4F88"/>
+  </linearGradient>
+  <linearGradient id="sm-wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F5E6CA"/><stop offset="1" stop-color="#C5B08E"/>
+  </linearGradient>
+  <linearGradient id="sm-cassette" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF7E7"/><stop offset="1" stop-color="#F6CFA0"/>
+  </linearGradient>
+  
+    <filter id="summer-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="summer-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="summer-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  
+  <rect width="720" height="960" fill="url(#sm-sky)"/>
+  <circle cx="595" cy="160" r="148" fill="#FFF5C8" opacity="0.24"/>
+  <circle cx="595" cy="160" r="76" fill="#FFF7D7"/>
+  <!-- 云 -->
+  <g fill="#FFFDF4" opacity="0.93">
+    <circle cx="142" cy="218" r="42"/><circle cx="184" cy="188" r="58"/><circle cx="238" cy="204" r="48"/><circle cx="280" cy="228" r="36"/><rect x="100" y="216" width="226" height="52" rx="26"/>
+  </g>
+  <g fill="#FFFDF4" opacity="0.72">
+    <circle cx="492" cy="294" r="30"/><circle cx="528" cy="276" r="42"/><circle cx="566" cy="294" r="34"/><rect x="462" y="288" width="138" height="40" rx="20"/>
+  </g>
+  <g fill="#D8F1FC" opacity="0.65">
+    <circle cx="56" cy="336" r="26"/><circle cx="93" cy="320" r="33"/><circle cx="128" cy="338" r="25"/><rect x="40" y="334" width="110" height="31" rx="15"/>
+  </g>
+  <!-- 飞鸟 -->
+  <g fill="none" stroke="#2C6B8B" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M322 170 q10 -10 20 0 q10 -10 20 0 M364 190 q7 -7 14 0 q7 -7 14 0 M274 200 q7 -7 14 0 q7 -7 14 0"/>
+  </g>
+  <!-- 卡带风筝 -->
+  <g transform="translate(90 344) rotate(-12)">
+    <path d="M92 140 C180 176 190 238 280 282 C350 316 372 386 348 460" fill="none" stroke="#FFF2D8" stroke-width="2.5" opacity="0.8"/>
+    <rect x="-8" y="32" width="226" height="148" rx="24" fill="#083E62" opacity="0.25" filter="url(#summer-blur)"/>
+    <rect width="218" height="140" rx="20" fill="url(#sm-cassette)" stroke="#FFFDF7" stroke-width="5"/>
+    <rect x="18" y="14" width="182" height="72" rx="12" fill="#FFC47B"/>
+    <rect x="42" y="28" width="134" height="40" rx="6" fill="none" stroke="#9D6541" stroke-width="3"/>
+    <circle cx="70" cy="99" r="22" fill="#143D5B"/><circle cx="70" cy="99" r="9" fill="#F8E7C5"/>
+    <circle cx="148" cy="99" r="22" fill="#143D5B"/><circle cx="148" cy="99" r="9" fill="#F8E7C5"/>
+    <path d="M92 96 H126 M68 120 H150" stroke="#9C734F" stroke-width="4" stroke-linecap="round"/>
+    <rect x="70" y="72" width="78" height="28" rx="8" fill="#F9E9CE" stroke="#D2A779" stroke-width="2"/>
+    <path d="M0 20 Q-46 18 -36 60" fill="none" stroke="#FFF2D8" stroke-width="2.5" opacity="0.8"/>
+  </g>
+  <!-- 海 -->
+  <rect x="0" y="558" width="720" height="250" fill="url(#sm-sea)"/>
+  <path d="M0 558 H720" stroke="#FFF1CE" stroke-width="3" opacity="0.55"/>
+  <g fill="none" stroke="#C5EFF6" stroke-linecap="round" opacity="0.65">
+    <path d="M30 600 Q78 584 128 600 T226 600" stroke-width="3"/>
+    <path d="M464 584 Q510 570 558 584 T654 584" stroke-width="2.6"/>
+    <path d="M80 648 Q130 632 180 648 T280 648 T380 648" stroke-width="3" opacity="0.7"/>
+    <path d="M424 672 Q470 658 516 672 T608 672" stroke-width="2.6" opacity="0.65"/>
+    <path d="M0 714 Q58 694 116 714 T232 714" stroke-width="3" opacity="0.55"/>
+    <path d="M520 732 Q570 716 620 732 T720 732" stroke-width="2.6" opacity="0.55"/>
+  </g>
+  <!-- 远岛 -->
+  <path d="M0 560 Q66 522 142 548 Q176 560 198 560 Z" fill="#377F94" opacity="0.8"/>
+  <path d="M588 558 Q632 532 682 558 Z" fill="#3D8497" opacity="0.65"/>
+  <path d="M0 558 H720 V574 H0 Z" fill="#FCE6BB" opacity="0.22"/>
+  <!-- 堤岸 -->
+  <path d="M0 782 L720 660 V724 L0 872 Z" fill="url(#sm-wall)"/>
+  <path d="M0 872 L720 724 V960 H0 Z" fill="#A89578"/>
+  <path d="M0 872 L720 724" stroke="#FFF0D3" stroke-width="6" opacity="0.65"/>
+  <g stroke="#8A775F" stroke-width="2" opacity="0.36">
+    <path d="M78 879 L70 960 M206 850 L204 960 M336 819 L338 960 M468 788 L474 960 M600 757 L612 960"/>
+    <path d="M0 902 L720 758 M0 932 L720 798"/>
+  </g>
+  <!-- 自行车 -->
+  <g transform="translate(356 622)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="86" r="35" stroke="#183B53" stroke-width="6"/>
+    <circle cx="140" cy="68" r="35" stroke="#183B53" stroke-width="6"/>
+    <circle cx="38" cy="86" r="29" stroke="#D8EFF2" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="140" cy="68" r="29" stroke="#D8EFF2" stroke-width="1.5" opacity="0.6"/>
+    <path d="M38 86 L68 42 L104 82 L38 86 M68 42 L84 24 L102 24 M104 82 L118 36 L140 68 M104 82 L98 38 L118 36 M118 36 L140 68 M84 24 H94 M66 42 L72 24 H84" stroke="#E8523C" stroke-width="6"/>
+    <path d="M20 142 Q96 156 178 128" stroke="#1A3443" stroke-width="5" opacity="0.25"/>
+  </g>
+  <!-- 两个人 -->
+  <g transform="translate(454 508)">
+    <ellipse cx="68" cy="237" rx="102" ry="12" fill="#3E352F" opacity="0.28"/>
+    <!-- 男孩 -->
+    <path d="M92 102 L116 104 L118 165 L94 166 Z" fill="#F7F0DC"/>
+    <path d="M90 160 H120 L124 210 H88 Z" fill="#2E5369"/>
+    <path d="M95 210 L108 210 L105 240 L89 240 Z M107 210 L121 210 L124 239 L110 239 Z" fill="#E8B68B"/>
+    <rect x="82" y="236" width="28" height="11" rx="5" fill="#F9F1DD"/>
+    <rect x="112" y="235" width="28" height="11" rx="5" fill="#F9F1DD"/>
+    <path d="M94 110 Q70 132 80 157" fill="none" stroke="#E8B68B" stroke-width="15" stroke-linecap="round"/>
+    <path d="M118 112 Q140 138 146 154" fill="none" stroke="#E8B68B" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="104" cy="72" r="27" fill="#E8B68B"/>
+    <path d="M78 67 Q81 35 110 43 Q132 47 132 68 Q112 53 90 67 Z" fill="#1C2A39"/>
+    <!-- 女孩 -->
+    <path d="M37 150 C10 206 36 228 68 228 C102 222 112 186 85 150 Z" fill="#FFF6E0"/>
+    <path d="M40 154 Q62 165 82 154" fill="none" stroke="#CCB590" stroke-width="2.5"/>
+    <path d="M45 228 L44 240 H56 L58 228 M72 228 L76 240 H89 L84 227" fill="#E8B68B"/>
+    <path d="M45 103 Q62 86 80 103" fill="#E8B68B"/>
+    <circle cx="62" cy="79" r="24" fill="#E8B68B"/>
+    <path d="M39 82 Q31 37 66 43 Q94 46 86 85 Q77 70 68 68 Q53 64 39 82 Z" fill="#252335"/>
+    <path d="M44 88 Q27 115 45 142" fill="none" stroke="#252335" stroke-width="12" stroke-linecap="round"/>
+    <path d="M84 85 Q97 112 79 140" fill="none" stroke="#252335" stroke-width="11" stroke-linecap="round"/>
+    <path d="M84 112 Q104 126 112 113" fill="none" stroke="#E8B68B" stroke-width="12" stroke-linecap="round"/>
+    <!-- 草帽 -->
+    <ellipse cx="62" cy="58" rx="60" ry="15" fill="#F3D28F"/>
+    <path d="M35 56 Q38 27 62 25 Q85 28 89 55 Z" fill="#F7DCA7"/>
+    <path d="M34 53 Q62 62 90 52" fill="none" stroke="#D46D50" stroke-width="6"/>
+  </g>
+  <!-- 前景花草 -->
+  <g fill="#174C52">
+    <path d="M0 960 Q28 896 26 848 Q40 904 50 960 Z"/>
+    <path d="M36 960 Q62 890 82 862 Q80 918 76 960 Z"/>
+    <path d="M664 960 Q660 900 678 860 Q694 904 694 960 Z"/>
+  </g>
+  <g fill="#FFEAC0" opacity="0.9">
+    <circle cx="27" cy="850" r="7"/><circle cx="82" cy="862" r="6"/><circle cx="678" cy="860" r="6"/><circle cx="710" cy="896" r="5"/>
+  </g>
+  
+  <rect width="720" height="960" filter="url(#summer-grain)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

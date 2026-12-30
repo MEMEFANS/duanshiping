@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共幕 · Android 原生界面预览</title>
+  <style>
+    :root {
+      --ink: #171816;
+      --ink-2: #24251f;
+      --paper: #f5f1e8;
+      --card: #fffdf8;
+      --muted: #756f63;
+      --line: #e2dbce;
+      --coral: #f25a36;
+      --coral-dark: #b84329;
+      --lime: #d9f878;
+      --gold: #e2ae5b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px clamp(20px, 5vw, 72px) 54px;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(242, 90, 54, .28), transparent 34%),
+        radial-gradient(circle at 8% 100%, rgba(217, 248, 120, .12), transparent 32%),
+        var(--ink);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 8%;
+      top: 110px;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .brand-row, .hero h1, .hero p, .hero .actions, .hero .notice, .hero .stats { position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 13px; background: var(--coral);
+      display: grid; place-items: center; font-weight: 800; font-size: 23px; color: white;
+      box-shadow: 0 5px 16px rgba(0,0,0,.25);
+    }
+    .brand-name { font-size: 23px; font-weight: 800; letter-spacing: 2px; line-height: 1.05; }
+    .brand-sub { font-size: 9px; letter-spacing: 3px; color: #b8b1a4; margin-top: 4px; }
+    .version-pill {
+      margin-left: 8px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12);
+      color: var(--lime); font-size: 11px; letter-spacing: 1px; white-space: nowrap;
+    }
+    .hero h1 {
+      margin: 36px 0 12px;
+      font-family: "Songti SC", "SimSun", Georgia, serif;
+      font-size: clamp(36px, 5.4vw, 62px);
+      line-height: 1.12;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero .lead { margin: 0; max-width: 660px; color: #ccc5b8; font-size: 15px; line-height: 1.85; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .stat { padding: 8px 14px; border: 1px solid rgba(255,255,255,.13); border-radius: 100px; font-size: 12px; color: #ddd5c7; }
+    .stat b { color: var(--paper); font-weight: 800; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      padding: 12px 20px; border-radius: 100px; font-size: 13px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,.22); transition: transform .16s ease, opacity .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--coral); border-color: var(--coral); color: white; }
+    .btn.ghost { color: var(--paper); background: rgba(255,255,255,.04); }
+    .notice {
+      margin-top: 22px; max-width: 760px; display: flex; gap: 9px; align-items: flex-start;
+      color: #bdb5a7; font-size: 12px; line-height: 1.8;
+    }
+    .notice b { color: #e6dfd2; }
+    main { max-width: 1480px; margin: 0 auto; padding: 30px clamp(16px, 3vw, 44px) 54px; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20; padding: 14px 0 13px;
+      background: rgba(245, 241, 232, .94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 219, 206, .8);
+    }
+    .toolbar-inner { display: flex; align-items: center; gap: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .chip {
+      appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 9px 14px; border-radius: 100px; font: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .chip:hover { border-color: #bcb3a2; }
+    .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 26px 22px; padding-top: 26px;
+    }
+    .card {
+      appearance: none; border: none; padding: 0; margin: 0; background: transparent;
+      text-align: left; font: inherit; color: inherit; cursor: zoom-in;
+      border-radius: 22px; transition: transform .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card:focus-visible, .chip:focus-visible, .icon-btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .shot-wrap {
+      position: relative; overflow: hidden; border-radius: 22px; background: #ded6c9;
+      aspect-ratio: 461 / 1000; border: 1px solid rgba(23,24,22,.08);
+      box-shadow: 0 12px 28px rgba(39, 31, 22, .12);
+    }
+    .shot-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .card:hover .shot-wrap img { transform: scale(1.025); }
+    .shot-group {
+      position: absolute; left: 10px; top: 10px; padding: 5px 9px; border-radius: 100px;
+      background: rgba(23,24,22,.78); color: var(--paper); font-size: 10px; font-weight: 700; letter-spacing: .4px;
+      backdrop-filter: blur(6px);
+    }
+    .shot-info { padding: 10px 3px 0; }
+    .shot-title { font-size: 13px; font-weight: 800; line-height: 1.45; color: var(--ink); }
+    .shot-desc { margin-top: 3px; font-size: 11px; line-height: 1.65; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .footer-inner { max-width: 1480px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 44px) 38px; display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between; }
+    .footer-inner a { color: var(--coral-dark); font-weight: 700; text-decoration: none; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      padding: 22px; background: rgba(10, 10, 9, .9); backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-panel { display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: 96vh; }
+    .lightbox-image {
+      display: block; max-height: 82vh; max-width: min(100%, 520px); border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.5); background: #2a2a27;
+    }
+    .lightbox-caption { text-align: center; color: var(--paper); }
+    .lightbox-title { font-size: 15px; font-weight: 800; }
+    .lightbox-desc { margin-top: 4px; font-size: 12px; color: #bdb5a7; }
+    .icon-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08);
+      color: white; border-radius: 100px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+      padding: 10px 16px;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.16); }
+    .lightbox-controls { display: flex; align-items: center; gap: 16px; }
+    .lightbox-close { position: fixed; right: 22px; top: 18px; }
+    @media (max-width: 640px) {
+      .hero { padding-top: 24px; }
+      .brand-row { flex-wrap: wrap; }
+      .hero::after { display: none; }
+      .toolbar { padding-top: 10px; }
+      .toolbar-inner { display: block; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+      .count { margin-top: 7px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+      .shot-title { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark">幕</div>
+        <div>
+          <div class="brand-name">共幕</div>
+          <div class="brand-sub">GONG MU</div>
+        </div>
+      </div>
+      <span class="version-pill">Android 原生 · v0.4.0 · UI 预览</span>
+    </div>
+    <h1>让好故事，<br>从一格走向<span>一幕</span>。</h1>
+    <p class="lead">原生 Android AI 漫剧与创作者众筹 App。这里有最新 29 张界面截图：手机号账号、竖屏看剧、选集续看、关注作者、通知中心、创作者数据看板与本地管理后台。</p>
+    <div class="stats">
+      <span class="stat"><b>8</b> 个故事</span>
+      <span class="stat"><b>16</b> 支样片</span>
+      <span class="stat"><b>42</b> 张界面截图</span>
+      <span class="stat"><b>80</b> 项自动化测试</span>
+      <span class="stat"><b>Kotlin + Jetpack Compose</b></span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="../../dist/gongmu-0.4.0.apk">下载 Android APK ↗</a>
+      <a class="btn ghost" href="#gallery">浏览界面截图 ↓</a>
+      <a class="btn ghost" href="../../README.md">README</a>
+    </div>
+    <div class="notice">
+      <span>ⓘ</span>
+      <span><b>这是用于查看布局的截图预览网页，不是 App 本体。</b>App 使用 Kotlin + Jetpack Compose 原生实现，没有 WebView；当前 APK 默认使用本地演示登录，配置后端地址后可启用远端账号与全量云端业务数据。真实短信、支付、抖音、推送与 AI 媒体仍需凭据后联调。</span>
+    </div>
+  </header>
+
+  <main id="gallery">
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="chips" id="chips" role="tablist" aria-label="界面分类"></div>
+        <div class="count" id="count"></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>共幕 Gongmu · Android 原生界面预览 · 点击任意截图可放大，支持 ← → 切换、Esc 关闭</span>
+      <span><a href="../../README.md">README</a> · <a href="../../dist/gongmu-0.4.0.apk">下载 APK</a> · <a href="../screenshots/contact-sheet.png">完整界面总览图</a></span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
+    <button class="icon-btn lightbox-close" id="closeLightbox" aria-label="关闭预览">Esc 关闭 ✕</button>
+    <div class="lightbox-panel">
+      <img class="lightbox-image" id="lightboxImage" alt="">
+      <div class="lightbox-caption">
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-desc" id="lightboxDesc"></div>
+      </div>
+      <div class="lightbox-controls">
+        <button class="icon-btn" id="prevShot" aria-label="上一张">← 上一张</button>
+        <span id="lightboxIndex" style="color:#bdb5a7;font-size:12px;"></span>
+        <button class="icon-btn" id="nextShot" aria-label="下一张">下一张 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHOTS = [
+      { id: 'auth_phone_step', title: '手机号登录 / 注册', group: '登录注册', desc: '原生三步登录：手机号 + 协议勾选，演示模式与远端模式共用同一套界面。' },
+      { id: 'auth_code_step', title: '验证码 · 60 秒重发', group: '登录注册', desc: '6 位验证码、重发倒计时、更换手机号与错误提示。' },
+      { id: 'auth_profile_step', title: '完善资料，开始造梦', group: '登录注册', desc: '新账号设置昵称与头像颜色，完成后进入共幕。' },
+      { id: 'watch_fog', title: '看剧 · 先导片', group: '看剧', desc: '9:16 竖屏放映厅：字幕、进度条、喜欢、追剧、评论、分享与选集。' },
+      { id: 'watch_fog_ep2', title: '第 2 集 · 已追剧', group: '看剧', desc: '同一故事的下一集，独立标题、配乐与字幕。' },
+      { id: 'watch_cat', title: '第 1 集 · 橘猫室友', group: '看剧', desc: '另一部原创漫剧；16 支本地样片可上下滑动切换。' },
+      { id: 'home_top', title: '首页 · 众筹与发现', group: '首页', desc: '主视觉、编辑精选、众筹项目与制作进展流。' },
+      { id: 'home_announcement', title: '首页公告 · 编辑精选', group: '首页', desc: '运营公告、项目卡片、未读铃铛与底部导航的布局。' },
+      { id: 'discover', title: '发现 · 搜索与筛选', group: '发现', desc: '全文搜索、类型、状态、排序与收藏。' },
+      { id: 'detail_tab_0', title: '项目详情 · 故事与先导片', group: '项目与众筹', desc: '海报头图、资金进度、故事梗概与一键看先导片。' },
+      { id: 'detail_tab_3', title: '项目详情 · 更新', group: '项目与众筹', desc: '创作者发布的制作进展与时间线。' },
+      { id: 'detail_tab_4', title: '项目详情 · 留言', group: '项目与众筹', desc: '支持者留言、点赞与回复的区域。' },
+      { id: 'support_sheet_step_0', title: '支持档位', group: '项目与众筹', desc: '选择回报档位或随心支持，查看名额与预计交付。' },
+      { id: 'support_sheet_step_1', title: '确认你的支持', group: '项目与众筹', desc: '留言、匿名选项与支持金额确认。' },
+      { id: 'support_sheet_step_2', title: '支持成功 · 回执', group: '项目与众筹', desc: '演示支付成功后的支持回执与订单信息。' },
+      { id: 'me_orders', title: '我的支持', group: '我的', desc: '个人中心支持回执、订单、预计交付与项目入口。' },
+      { id: 'me_history', title: '观看记录 / 追剧', group: '我的', desc: '继续观看卡片、进度条与「我追的剧」。' },
+      { id: 'creator_profile', title: '作者主页 · 关注', group: '创作者', desc: '创作者资料、作品、创作动态与关注按钮。' },
+      { id: 'creator_analytics', title: '创作者数据看板', group: '创作者', desc: '已筹金额、达成率、档位销售与估算金额。' },
+      { id: 'studio_top', title: '创作者中心', group: '创作者', desc: '发起新众筹、累计支持与数据看板入口。' },
+      { id: 'create_step_0', title: '发起众筹 · 故事设定', group: '创作者', desc: '封面、类型、标题、卖点与故事梗概。' },
+      { id: 'create_step_1', title: '发起众筹 · 众筹计划', group: '创作者', desc: '目标金额、周期、集数与回报档位。' },
+      { id: 'create_step_2', title: '发起众筹 · 确认发布', group: '创作者', desc: '确认提交本地审核；通过后才会出现在首页与发现。' },
+      { id: 'manage_tab_0', title: '项目工作台 · 发布进展', group: '创作者', desc: '发布制作进展并通知支持者 / 追剧者。' },
+      { id: 'manage_tab_2', title: '项目工作台 · 档位数据', group: '创作者', desc: '档位已支持份数、估算金额与发货提醒入口。' },
+      { id: 'notifications', title: '消息通知中心', group: '通知', desc: '未读角标、分类筛选、全部已读与项目直达。' },
+      { id: 'admin_review', title: '本地管理后台 · 项目审核', group: '管理后台', desc: '新项目提交后先进入审核；通过与驳回都有通知。' },
+      { id: 'admin_reports', title: '本地管理后台 · 举报处理', group: '管理后台', desc: '项目举报的待处理 / 已处理 / 忽略状态。' },
+      { id: 'admin_config', title: '本地管理后台 · 运营配置', group: '管理后台', desc: '首页公告、推荐项目与最近操作日志。' }
+    ];
+    const GROUPS = ['全部', '登录注册', '看剧', '首页', '发现', '项目与众筹', '创作者', '我的', '通知', '管理后台'];
+    const chipsEl = document.getElementById('chips');
+    const gridEl = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const imageBase = '../screenshots/';
+    let activeGroup = '全部';
+    let visible = SHOTS;
+    let currentIndex = 0;
+
+    function renderChips() {
+      chipsEl.innerHTML = '';
+      GROUPS.forEach(group => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (group === activeGroup ? ' active' : '');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', group === activeGroup ? 'true' : 'false');
+        btn.textContent = group;
+        btn.addEventListener('click', () => {
+          activeGroup = group;
+          renderChips();
+          renderGrid();
+        });
+        chipsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      visible = activeGroup === '全部' ? SHOTS : SHOTS.filter(s => s.group === activeGroup);
+      gridEl.innerHTML = '';
+      visible.forEach((shot, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'card';
+        card.setAttribute('aria-label', '放大查看：' + shot.title);
+        card.innerHTML =
+          '<div class="shot-wrap">' +
+            '<img loading="lazy" src="' + imageBase + shot.id + '.png" alt="' + shot.title + '">' +
+            '<span class="shot-group">' + shot.group + '</span>' +
+          '</div>' +
+          '<div class="shot-info">' +
+            '<div class="shot-title">' + shot.title + '</div>' +
+            '<div class="shot-desc">' + shot.desc + '</div>' +
+          '</div>';
+        card.addEventListener('click', () => openLightbox(index));
+        gridEl.appendChild(card);
+      });
+      countEl.textContent = '显示 ' + visible.length + ' / ' + SHOTS.length + ' 张精选截图';
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxIndex = document.getElementById('lightboxIndex');
+
+    function showLightboxShot(index) {
+      if (!visible.length) return;
+      currentIndex = (index + visible.length) % visible.length;
+      const shot = visible[currentIndex];
+      lightboxImage.src = imageBase + shot.id + '.png';
+      lightboxImage.alt = shot.title;
+      lightboxTitle.textContent = shot.title;
+      lightboxDesc.textContent = shot.desc;
+      lightboxIndex.textContent = (currentIndex + 1) + ' / ' + visible.length;
+    }
+
+    function openLightbox(index) {
+      showLightboxShot(index);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    document.getElementById('prevShot').addEventListener('click', () => showLightboxShot(currentIndex - 1));
+    document.getElementById('nextShot').addEventListener('click', () => showLightboxShot(currentIndex + 1));
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('open')) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showLightboxShot(currentIndex - 1);
+      if (event.key === 'ArrowRight') showLightboxShot(currentIndex + 1);
+    });
+
+    renderChips();
+    renderGrid();
+  </script>
+</body>
+</html>

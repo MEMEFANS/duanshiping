@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <defs>
+    
+  <linearGradient id="mi-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F2E6C8"/><stop offset="0.45" stop-color="#DDE0BD"/><stop offset="0.72" stop-color="#B8CBAE"/><stop offset="1" stop-color="#5D836F"/>
+  </linearGradient>
+  <linearGradient id="mi-lake" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#89AB9D"/><stop offset="1" stop-color="#355F58"/>
+  </linearGradient>
+  <linearGradient id="mi-bowl" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8EAD0"/><stop offset="1" stop-color="#C7B795"/>
+  </linearGradient>
+  <radialGradient id="mi-warm" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFDC92" stop-opacity="0.9"/><stop offset="1" stop-color="#FFA957" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mi-soup" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F0A252"/><stop offset="1" stop-color="#B75E28"/>
+  </linearGradient>
+  
+    <filter id="inn-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="inn-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="inn-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  
+  <rect width="720" height="960" fill="url(#mi-sky)"/>
+  <circle cx="566" cy="134" r="104" fill="#F9B48B" opacity="0.34"/>
+  <circle cx="566" cy="134" r="62" fill="#F6A77C" opacity="0.85"/>
+  <!-- 远山 -->
+  <path d="M0 384 L84 278 L154 338 L250 226 L342 338 L423 280 L528 370 L616 260 L720 364 V650 H0 Z" fill="#A6BFB2" opacity="0.58"/>
+  <path d="M0 454 L96 352 L178 413 L280 318 L362 410 L470 340 L568 430 L648 356 L720 422 V690 H0 Z" fill="#6F9384" opacity="0.75"/>
+  <path d="M0 514 Q130 440 234 502 Q350 420 468 500 Q589 450 720 506 V690 H0 Z" fill="#426F65"/>
+  <!-- 湖面与薄雾 -->
+  <rect x="0" y="556" width="720" height="210" fill="url(#mi-lake)"/>
+  <g fill="none" stroke="#E0ECDD" opacity="0.42">
+    <path d="M44 600 Q120 586 196 600 M500 612 Q584 598 676 612 M112 648 Q210 632 308 648 M438 664 Q532 650 622 664" stroke-width="2.5"/>
+  </g>
+  <ellipse cx="180" cy="572" rx="230" ry="26" fill="#E7F0E4" opacity="0.25" filter="url(#inn-blur)"/>
+  <ellipse cx="560" cy="542" rx="220" ry="26" fill="#EEF3E5" opacity="0.22" filter="url(#inn-blur)"/>
+
+  <!-- 小岛与小馆 -->
+  <path d="M214 610 Q290 556 422 564 Q512 568 604 606 Q470 628 350 624 Q268 624 214 610 Z" fill="#2C5148"/>
+  <g transform="translate(300 398)">
+    <circle cx="140" cy="152" r="166" fill="url(#mi-warm)" opacity="0.48"/>
+    <!-- 烟囱与炊烟 -->
+    <rect x="196" y="24" width="30" height="76" fill="#52675A"/>
+    <rect x="190" y="16" width="42" height="14" rx="4" fill="#304B43"/>
+    <g fill="none" stroke="#F7F3E7" stroke-linecap="round" opacity="0.65">
+      <path d="M208 6 C180 -20 232 -38 202 -68 C170 -98 226 -112 204 -144" stroke-width="11"/>
+    </g>
+    <!-- 二楼 -->
+    <rect x="102" y="100" width="162" height="72" fill="#E5C692"/>
+    <rect x="114" y="116" width="134" height="40" fill="#2A443E"/>
+    <rect x="124" y="122" width="17" height="28" rx="5" fill="#FFD17C"/><rect x="157" y="122" width="17" height="28" rx="5" fill="#FFD17C"/><rect x="190" y="122" width="17" height="28" rx="5" fill="#FFD17C"/><rect x="223" y="122" width="17" height="28" rx="5" fill="#FFD17C"/>
+    <path d="M76 104 Q174 66 288 104 L266 123 H96 Z" fill="#24473F"/>
+    <path d="M76 104 Q82 92 96 90 Q176 67 268 89 Q282 92 288 104" fill="none" stroke="#92A58C" stroke-width="3" opacity="0.65"/>
+    <!-- 一楼 -->
+    <rect x="68" y="168" width="236" height="122" fill="#EBD2A2"/>
+    <path d="M48 176 Q182 132 318 176 L292 200 H76 Z" fill="#1D403A"/>
+    <path d="M48 176 Q54 160 72 159 Q180 128 298 160 Q314 164 318 176" fill="none" stroke="#A3B39A" stroke-width="3.2" opacity="0.6"/>
+    <rect x="88" y="198" width="70" height="58" rx="5" fill="#1E3E39"/>
+    <path d="M123 198 V256 M88 225 H158" stroke="#D3B47E" stroke-width="4"/>
+    <rect x="98" y="207" width="22" height="14" rx="3" fill="#FFD17C"/>
+    <rect x="126" y="207" width="22" height="14" rx="3" fill="#FFD17C"/>
+    <rect x="98" y="234" width="22" height="14" rx="3" fill="#FFD17C"/>
+    <rect x="126" y="234" width="22" height="14" rx="3" fill="#FFD17C"/>
+    <rect x="186" y="214" width="82" height="75" rx="5" fill="#2B433A"/>
+    <rect x="196" y="223" width="62" height="35" rx="4" fill="#FFCB79"/>
+    <path d="M227 224 V257" stroke="#5D4228" stroke-width="4"/>
+    <rect x="80" y="264" width="212" height="14" fill="#6E7764"/>
+    <path d="M96 278 L90 312 M286 278 L294 312" stroke="#4B4438" stroke-width="7"/>
+    <!-- 灯笼 -->
+    <g transform="translate(84 191)"><line x1="0" y1="-16" x2="0" y2="0" stroke="#4D4938" stroke-width="3"/><ellipse cx="0" cy="15" rx="12" ry="17" fill="#E96642"/><ellipse cx="0" cy="15" rx="6" ry="14" fill="#FFC272" opacity="0.6"/><path d="M0 32 V44" stroke="#D2A259" stroke-width="3"/></g><g transform="translate(290 191)"><line x1="0" y1="-16" x2="0" y2="0" stroke="#4D4938" stroke-width="3"/><ellipse cx="0" cy="15" rx="12" ry="17" fill="#E96642"/><ellipse cx="0" cy="15" rx="6" ry="14" fill="#FFC272" opacity="0.6"/><path d="M0 32 V44" stroke="#D2A259" stroke-width="3"/></g>
+  </g>
+  <!-- 树 -->
+  <g fill="#24493F">
+    <path d="M70 610 L96 494 L122 610 Z"/><path d="M78 566 L96 462 L114 566 Z"/>
+    <path d="M602 610 L632 480 L660 610 Z"/><path d="M612 556 L632 448 L652 556 Z"/>
+    <path d="M674 626 L702 532 L724 626 Z"/>
+  </g>
+  <g fill="#3C6655">
+    <path d="M48 626 L76 544 L104 626 Z"/><path d="M656 646 L680 574 L704 646 Z"/>
+  </g>
+  <!-- 倒影 -->
+  <g opacity="0.24" fill="#FFD78F">
+    <rect x="404" y="624" width="86" height="5" rx="2"/><rect x="418" y="640" width="58" height="4" rx="2"/><rect x="428" y="654" width="38" height="3" rx="1.5"/>
+  </g>
+
+  <!-- 前景大碗 -->
+  <g transform="translate(90 630)">
+    <ellipse cx="246" cy="282" rx="225" ry="34" fill="#1B3D38" opacity="0.4"/>
+    <!-- 蒸汽 -->
+    <g fill="none" stroke="#FFF7E7" stroke-linecap="round" opacity="0.64">
+      <path d="M180 140 C148 100 204 78 176 32 C160 4 174 -22 188 -42" stroke-width="12"/>
+      <path d="M250 128 C224 90 282 66 252 16 C238 -8 252 -30 266 -48" stroke-width="14"/>
+      <path d="M322 142 C294 104 350 80 326 34 C312 10 328 -10 340 -28" stroke-width="11"/>
+    </g>
+    <!-- 筷子 -->
+    <g transform="rotate(-16 360 170)">
+      <rect x="306" y="40" width="9" height="240" rx="4.5" fill="#744A32"/>
+      <rect x="326" y="34" width="9" height="246" rx="4.5" fill="#8B5C3E"/>
+    </g>
+    <!-- 碗 -->
+    <path d="M32 150 Q72 300 246 310 Q420 300 460 150 Z" fill="url(#mi-bowl)"/>
+    <path d="M62 214 Q130 292 246 294 Q360 292 430 214" fill="none" stroke="#355F58" stroke-width="5" opacity="0.6"/>
+    <path d="M96 250 Q150 288 196 292 M394 250 Q350 286 310 292" fill="none" stroke="#9B8666" stroke-width="3" opacity="0.4"/>
+    <ellipse cx="246" cy="150" rx="214" ry="66" fill="#F9F0DD" stroke="#B9A582" stroke-width="5"/>
+    <ellipse cx="246" cy="155" rx="193" ry="51" fill="url(#mi-soup)"/>
+    <!-- 面 -->
+    <g fill="none" stroke="#FFE4A0" stroke-width="9" stroke-linecap="round">
+      <path d="M94 152 C142 116 190 168 242 134 C296 102 340 156 398 128"/>
+      <path d="M112 170 C164 142 206 186 260 158 C306 134 350 174 386 154"/>
+      <path d="M136 180 C178 156 230 192 278 168 C318 148 350 178 366 166"/>
+    </g>
+    <!-- 配料 -->
+    <ellipse cx="168" cy="140" rx="30" ry="18" fill="#FFF0CC" transform="rotate(-18 168 140)"/>
+    <circle cx="168" cy="140" r="12" fill="#F3B447"/>
+    <g fill="#346D4B">
+      <ellipse cx="300" cy="128" rx="28" ry="12" transform="rotate(-26 300 128)"/>
+      <ellipse cx="332" cy="150" rx="26" ry="10" transform="rotate(18 332 150)"/>
+    </g>
+    <g fill="#9A5735">
+      <ellipse cx="248" cy="156" rx="15" ry="9"/><ellipse cx="270" cy="172" rx="14" ry="8"/><ellipse cx="230" cy="176" rx="12" ry="7"/>
+    </g>
+    <circle cx="132" cy="160" r="7" fill="#E7553A"/><circle cx="346" cy="170" r="6" fill="#E7553A"/>
+    <path d="M188 130 Q206 116 228 124 M162 170 Q182 180 202 170" fill="none" stroke="#FFF0CC" stroke-width="4" opacity="0.6"/>
+  </g>
+  <!-- 萤火 -->
+  <circle cx="38" cy="748" r="5" fill="#FFE397" opacity="0.85"/><circle cx="38" cy="748" r="20" fill="#FFE397" opacity="0.16"/><circle cx="652" cy="726" r="4" fill="#FFE397" opacity="0.85"/><circle cx="652" cy="726" r="16" fill="#FFE397" opacity="0.16"/><circle cx="614" cy="818" r="5" fill="#FFE397" opacity="0.85"/><circle cx="614" cy="818" r="20" fill="#FFE397" opacity="0.16"/><circle cx="86" cy="868" r="3.5" fill="#FFE397" opacity="0.85"/><circle cx="86" cy="868" r="14" fill="#FFE397" opacity="0.16"/><circle cx="686" cy="664" r="3.5" fill="#FFE397" opacity="0.85"/><circle cx="686" cy="664" r="14" fill="#FFE397" opacity="0.16"/><circle cx="52" cy="676" r="3" fill="#FFE397" opacity="0.85"/><circle cx="52" cy="676" r="12" fill="#FFE397" opacity="0.16"/>
+  
+  <rect width="720" height="960" filter="url(#inn-grain)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

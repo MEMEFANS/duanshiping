@@ -1,0 +1,992 @@
+openapi: 3.0.3
+info:
+  title: 共幕 Gongmu API
+  version: 1.0.0
+  description: |
+    共幕后端的机器可读契约概览。所有接口返回 {ok,data} 或 {ok:false,error:{code,message,details?,requestId}}。
+    成功响应的 data 结构、完整校验、错误码与权限以 server/README.md、服务代码和测试为准。
+    带空 security 的接口匿名可用；security: [{}, {bearerAuth: []}] 表示可选登录；其余需要 Bearer。
+servers:
+  - url: http://127.0.0.1:3000
+    description: 本地开发
+tags:
+  - name: Health
+  - name: Auth
+  - name: Me
+  - name: Projects
+  - name: Social
+  - name: Admin
+paths:
+  /healthz:
+    get:
+      tags: [Health]
+      operationId: healthz
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/health:
+    get:
+      tags: [Health]
+      operationId: healthV1
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/ops/public:
+    get:
+      tags: [Projects]
+      operationId: opsPublic
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/auth/otp/request:
+    post:
+      tags: [Auth]
+      operationId: requestOtp
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [phone]
+              properties:
+                phone: { type: string, pattern: '^1[3-9][0-9]{9}$' }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/v1/auth/otp/verify:
+    post:
+      tags: [Auth]
+      operationId: verifyOtp
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [phone, code]
+              properties:
+                phone: { type: string }
+                code: { type: string, pattern: '^[0-9]{6}$' }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/v1/auth/admin-status:
+    get:
+      tags: [Auth]
+      operationId: getAdminBootstrapStatus
+      description: 仅返回是否已设置 ADMIN_PHONE，不返回手机号或任何密钥。
+      security: []
+      responses:
+        '200':
+          description: '{adminConfigured: boolean}'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [adminConfigured]
+                    properties:
+                      adminConfigured: { type: boolean }
+  /api/v1/auth/douyin/start:
+    post:
+      tags: [Auth]
+      operationId: douyinStart
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/v1/auth/douyin/callback:
+    get:
+      tags: [Auth]
+      operationId: douyinCallback
+      security: []
+      parameters:
+        - { name: code, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { type: string } }
+        - { name: error, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/v1/me:
+    get:
+      tags: [Me]
+      operationId: getMe
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Error' }
+    patch:
+      tags: [Me]
+      operationId: updateMe
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                nickname: { type: string, minLength: 2, maxLength: 16 }
+                handle: { type: string, nullable: true, maxLength: 20 }
+                bio: { type: string, maxLength: 120 }
+                avatarColor: { type: string, enum: ['#F25A36', '#D8A44B', '#2E9B8F', '#4A78C2', '#8A6FD1', '#6F9B6A'] }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Me]
+      operationId: updateMePostAlias
+      description: 与 PATCH /me 相同；为不支持 PATCH 的 Android HttpURLConnection 客户端提供的兼容别名。
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                nickname: { type: string, minLength: 2, maxLength: 16 }
+                handle: { type: string, nullable: true, maxLength: 20 }
+                bio: { type: string, maxLength: 120 }
+                avatarColor: { type: string, enum: ['#F25A36', '#D8A44B', '#2E9B8F', '#4A78C2', '#8A6FD1', '#6F9B6A'] }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/v1/me/export:
+    get:
+      tags: [Me]
+      operationId: exportMyData
+      description: |
+        返回当前用户自己的数据，带 Content-Disposition: attachment。
+        data 含 formatVersion、exportedAt、profile、creatorProfile、oauthAccounts、自己的订单、收藏、关注/追更、观看历史、全部通知、留言/回复/点赞、自己提交的举报。
+        不含 OTP、session/token/hash、密码或其他用户私有数据。
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/v1/me/deletion/request:
+    post:
+      tags: [Me]
+      operationId: requestAccountDeletion
+      description: |
+        发送 purpose=account_delete 的 OTP，共享现有冷却与手机号/IP 限额。
+        管理员 409 ADMIN_ACCOUNT_PROTECTED；未绑定手机号 409 PHONE_REQUIRED_FOR_DELETION；
+        仅非生产 mock 且 provider 返回时才有 devCode。
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/v1/me/deletion/confirm:
+    post:
+      tags: [Me]
+      operationId: confirmAccountDeletion
+      description: |
+        验证 account_delete OTP 并在事务中消费验证码、删除全部会话并墓碑化账号。
+        保持订单/项目/评论的交易与社区记录；返回 {deleted:true,deletedAt}。
+        错误验证码不删除数据并计入 5 次上限。
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [code]
+              properties:
+                code: { type: string, pattern: '^[0-9]{6}$' }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /api/v1/me/sessions:
+    get:
+      tags: [Me]
+      operationId: listMySessions
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/sessions/{id}:
+    delete:
+      tags: [Me]
+      operationId: revokeMySession
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/v1/me/creator-profile:
+    patch:
+      tags: [Me]
+      operationId: updateCreatorProfile
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                studio: { type: string, maxLength: 40 }
+                specialty: { type: string, maxLength: 24 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+  /api/v1/me/projects:
+    get:
+      tags: [Me, Projects]
+      operationId: listMyProjects
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+        - { name: reviewStatus, in: query, schema: { type: string, enum: [pending, approved, rejected, unpublished] } }
+        - { name: status, in: query, schema: { type: string, enum: [crowdfunding, production, released] } }
+        - { name: sort, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/orders:
+    get:
+      tags: [Me]
+      operationId: listMyOrders
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/favorites:
+    get:
+      tags: [Me]
+      operationId: listMyFavorites
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/following/creators:
+    get:
+      tags: [Me]
+      operationId: listMyFollowingCreators
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/following/series:
+    get:
+      tags: [Me]
+      operationId: listMyFollowingSeries
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/watch-history:
+    get:
+      tags: [Me]
+      operationId: listMyWatchHistory
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/notifications:
+    get:
+      tags: [Me]
+      operationId: listMyNotifications
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/me/notifications/{id}/read:
+    post:
+      tags: [Me]
+      operationId: markNotificationRead
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/v1/me/notifications/read-all:
+    post:
+      tags: [Me]
+      operationId: markAllNotificationsRead
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects:
+    get:
+      tags: [Projects]
+      operationId: listPublicProjects
+      security: []
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 60 } }
+        - { name: genre, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string, enum: [crowdfunding, production, released] } }
+        - { name: sort, in: query, schema: { type: string, enum: [latest, popular, ending, progress], default: latest } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Projects]
+      operationId: createProject
+      description: 创建后 reviewStatus=pending、status=crowdfunding；需完整资料。
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{slug}:
+    get:
+      tags: [Projects]
+      operationId: getProject
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{id}:
+    patch:
+      tags: [Projects]
+      operationId: updateProject
+      description: 仅所有者。可传 ProjectPatchInput 字段（不能改 slug）；tiers 是完整列表；未知字段被拒绝。
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectPatchInput'
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{id}/submit:
+    post:
+      tags: [Projects]
+      operationId: resubmitProject
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{slug}/comments:
+    get:
+      tags: [Social]
+      operationId: listProjectComments
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects/{id}/comments:
+    post:
+      tags: [Social]
+      operationId: createProjectComment
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [content]
+              properties:
+                content: { type: string, minLength: 2, maxLength: 280 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '422': { $ref: '#/components/responses/Error' }
+  /api/v1/comments/{id}/like:
+    post:
+      tags: [Social]
+      operationId: toggleCommentLike
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/v1/comments/{id}/replies:
+    post:
+      tags: [Social]
+      operationId: createCommentReply
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [content]
+              properties:
+                content: { type: string, minLength: 2, maxLength: 280 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '422': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{id}/support:
+    post:
+      tags: [Projects]
+      operationId: supportProject
+      description: >-
+        项目发起人不能支持自己的项目（403 CANNOT_SUPPORT_OWN_PROJECT）。同一用户的
+        idempotencyKey 只能绑定首次支持时的项目、档位和金额：真正的重放返回 200 和原订单；
+        换用到其他项目、档位或金额返回 409 IDEMPOTENCY_KEY_REUSED。message/anonymous
+        不属于幂等绑定字段，重放仍返回原订单快照。
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                tierId: { type: string, nullable: true }
+                amount: { type: integer, minimum: 10, maximum: 200000 }
+                message: { type: string, maxLength: 120, nullable: true }
+                anonymous: { type: boolean, default: false }
+                idempotencyKey: { type: string, maxLength: 100 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{id}/favorite:
+    put:
+      tags: [Social]
+      operationId: addFavorite
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    delete:
+      tags: [Social]
+      operationId: removeFavorite
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects/{id}/follow-series:
+    put:
+      tags: [Social]
+      operationId: followSeries
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+    delete:
+      tags: [Social]
+      operationId: unfollowSeries
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects/{id}/watch-history:
+    put:
+      tags: [Social]
+      operationId: upsertWatchHistory
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [clipKey, positionMs]
+              properties:
+                clipKey: { type: string, maxLength: 80 }
+                positionMs: { type: integer, minimum: 0, maximum: 86400000 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects/{id}/updates:
+    post:
+      tags: [Projects]
+      operationId: addProjectUpdate
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [title, content]
+              properties:
+                title: { type: string, minLength: 2, maxLength: 40 }
+                content: { type: string, minLength: 2, maxLength: 1000 }
+                pinned: { type: boolean, default: false }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/v1/projects/{id}/milestones/{milestoneId}/toggle:
+    post:
+      tags: [Projects]
+      operationId: toggleMilestone
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: milestoneId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                done: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects/{id}/shipping-notices:
+    post:
+      tags: [Projects]
+      operationId: sendShippingNotices
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                message: { type: string, maxLength: 200 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/projects/{id}/reports:
+    post:
+      tags: [Projects]
+      operationId: reportProject
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 1, maxLength: 24 }
+                detail: { type: string, maxLength: 200 }
+      responses:
+        '201': { $ref: '#/components/responses/Created' }
+  /api/v1/projects/{id}/analytics:
+    get:
+      tags: [Projects]
+      operationId: getProjectAnalytics
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/v1/creators/{id}:
+    get:
+      tags: [Projects]
+      operationId: getCreator
+      security: [{}, { bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/creators/{id}/follow:
+    put:
+      tags: [Social]
+      operationId: followCreator
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Social]
+      operationId: unfollowCreator
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/projects:
+    get:
+      tags: [Admin]
+      operationId: adminListProjects
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+        - { name: reviewStatus, in: query, schema: { type: string, enum: [pending, approved, rejected, unpublished] } }
+        - { name: status, in: query, schema: { type: string, enum: [crowdfunding, production, released] } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: sort, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/projects/{id}/review:
+    post:
+      tags: [Admin]
+      operationId: reviewProject
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [approve]
+              properties:
+                approve: { type: boolean }
+                note: { type: string, maxLength: 200 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/v1/admin/projects/{id}/unpublish:
+    post:
+      tags: [Admin]
+      operationId: unpublishProject
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                note: { type: string, maxLength: 200 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/projects/{id}/restore:
+    post:
+      tags: [Admin]
+      operationId: restoreProject
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/reports:
+    get:
+      tags: [Admin]
+      operationId: adminListReports
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, resolved, dismissed] } }
+        - $ref: '#/components/parameters/Page'
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/reports/{id}/resolve:
+    post:
+      tags: [Admin]
+      operationId: adminResolveReport
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [dismissed]
+              properties:
+                dismissed: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/overview:
+    get:
+      tags: [Admin]
+      operationId: adminOverview
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/users:
+    get:
+      tags: [Admin]
+      operationId: adminListUsers
+      description: 仅管理员。返回用户资料、角色、状态与活跃会话数量；不含 token/hash。
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 40 }, description: 昵称、共幕号或手机号的子串 }
+        - { name: status, in: query, schema: { type: string, enum: [active, disabled] } }
+        - { name: role, in: query, schema: { type: string, enum: [user, admin] } }
+        - $ref: '#/components/parameters/Page'
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 30 } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/v1/admin/users/{id}/status:
+    post:
+      tags: [Admin]
+      operationId: adminSetUserStatus
+      description: 仅可修改普通用户的 active/disabled；停用会撤销该用户全部会话。管理员账号及当前管理员受保护；成功写入审计。
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [active, disabled] }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/v1/admin/ops/announcement:
+    put:
+      tags: [Admin]
+      operationId: adminSetAnnouncement
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [announcement]
+              properties:
+                announcement: { type: string, maxLength: 80 }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/ops/featured:
+    put:
+      tags: [Admin]
+      operationId: adminSetFeatured
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [projectId]
+              properties:
+                projectId: { type: string, nullable: true }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+        '422': { $ref: '#/components/responses/Error' }
+  /api/v1/admin/audit-logs:
+    get:
+      tags: [Admin]
+      operationId: adminAuditLogs
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/moderation:
+    get:
+      tags: [Admin]
+      operationId: adminListModeration
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, approved, rejected], default: pending } }
+        - $ref: '#/components/parameters/Page'
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+  /api/v1/admin/moderation/{id}/resolve:
+    post:
+      tags: [Admin]
+      operationId: adminResolveModeration
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [approve]
+              properties:
+                approve: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/Success' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque session token
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+  responses:
+    Success:
+      description: '成功信封 {ok:true,data:...}'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+    Created:
+      description: '创建成功信封（HTTP 201）{ok:true,data:...}'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+    Error:
+      description: '错误信封 {ok:false,error:{code,message,details?,requestId}}'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+  schemas:
+    Envelope:
+      type: object
+      required: [ok, data]
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data: {}
+    ErrorEnvelope:
+      type: object
+      required: [ok, error]
+      properties:
+        ok: { type: boolean, enum: [false] }
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: {}
+            requestId: { type: string }
+    TierInput:
+      type: object
+      additionalProperties: false
+      required: [title, description, price, estimatedDelivery]
+      properties:
+        id: { type: string, description: '仅 PATCH 时用于保留已有档位；创建时不允许' }
+        title: { type: string, minLength: 2, maxLength: 24 }
+        description: { type: string, minLength: 2, maxLength: 200 }
+        price: { type: integer, minimum: 10, maximum: 200000 }
+        limitCount: { type: integer, minimum: 1, maximum: 100000, nullable: true }
+        limit: { type: integer, minimum: 1, maximum: 100000, nullable: true, description: 'limitCount 的别名' }
+        estimatedDelivery: { type: string, minLength: 1, maxLength: 40 }
+        perks: { type: array, maxItems: 8, items: { type: string, maxLength: 30 } }
+        popular: { type: boolean }
+    HighlightInput:
+      type: object
+      additionalProperties: false
+      required: [label, text]
+      properties:
+        label: { type: string, minLength: 1, maxLength: 16 }
+        text: { type: string, minLength: 1, maxLength: 60 }
+    MilestoneInput:
+      type: object
+      additionalProperties: false
+      required: [title, targetDate]
+      properties:
+        id: { type: string, maxLength: 64 }
+        title: { type: string, minLength: 2, maxLength: 40 }
+        description: { type: string, maxLength: 200 }
+        targetDate: { oneOf: [{ type: string, format: date-time }, { type: integer }] }
+        done: { type: boolean }
+    ProjectInput:
+      type: object
+      description: 创建请求。必填 title/tagline/synopsis/goal/endAt/tiers；id 不可由客户端指定；创建时 status 仅允许 crowdfunding。
+      additionalProperties: false
+      required: [title, tagline, synopsis, goal, endAt, tiers]
+      properties:
+        slug: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$', minLength: 3, maxLength: 64 }
+        title: { type: string, minLength: 2, maxLength: 24 }
+        tagline: { type: string, minLength: 6, maxLength: 36 }
+        synopsis: { type: string, minLength: 30, maxLength: 1200 }
+        genre: { type: string, description: 'App 类型白名单（见 src/constants.mjs）' }
+        genres: { type: array, minItems: 1, maxItems: 4, items: { type: string } }
+        cover: { type: string, maxLength: 200 }
+        goal: { type: integer, minimum: 3000, maximum: 5000000 }
+        endAt: { oneOf: [{ type: string, format: date-time }, { type: integer }] }
+        status: { type: string, enum: [crowdfunding, production, released], description: '创建仅允许 crowdfunding；PATCH 可在枚举内变更' }
+        episodeCount: { type: integer, minimum: 1, maximum: 100 }
+        duration: { type: string, maxLength: 40 }
+        tools: { type: array, maxItems: 12, items: { type: string, maxLength: 30 } }
+        creatorNote: { type: string, maxLength: 500 }
+        highlights: { type: array, maxItems: 6, items: { $ref: '#/components/schemas/HighlightInput' } }
+        milestones: { type: array, maxItems: 12, items: { $ref: '#/components/schemas/MilestoneInput' } }
+        tiers: { type: array, minItems: 1, maxItems: 4, items: { $ref: '#/components/schemas/TierInput' } }
+    ProjectPatchInput:
+      type: object
+      description: PATCH 可只给部分字段；slug 不可修改。tiers 为完整档位列表；不允许 raised/supporters/reviewStatus/reviewNote/updates 等服务端字段。
+      additionalProperties: false
+      properties:
+        title: { type: string, minLength: 2, maxLength: 24 }
+        tagline: { type: string, minLength: 6, maxLength: 36 }
+        synopsis: { type: string, minLength: 30, maxLength: 1200 }
+        genre: { type: string }
+        genres: { type: array, minItems: 1, maxItems: 4, items: { type: string } }
+        cover: { type: string, maxLength: 200 }
+        goal: { type: integer, minimum: 3000, maximum: 5000000 }
+        endAt: { oneOf: [{ type: string, format: date-time }, { type: integer }] }
+        status: { type: string, enum: [crowdfunding, production, released] }
+        episodeCount: { type: integer, minimum: 1, maximum: 100 }
+        duration: { type: string, maxLength: 40 }
+        tools: { type: array, maxItems: 12, items: { type: string, maxLength: 30 } }
+        creatorNote: { type: string, maxLength: 500 }
+        highlights: { type: array, maxItems: 6, items: { $ref: '#/components/schemas/HighlightInput' } }
+        milestones: { type: array, maxItems: 12, items: { $ref: '#/components/schemas/MilestoneInput' } }
+        tiers: { type: array, minItems: 1, maxItems: 4, items: { $ref: '#/components/schemas/TierInput' } }

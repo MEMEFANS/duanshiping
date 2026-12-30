@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <defs>
+    
+  <linearGradient id="cr-wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F8DB9B"/><stop offset="1" stop-color="#EDA75D"/>
+  </linearGradient>
+  <linearGradient id="cr-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6AC7E8"/><stop offset="1" stop-color="#F4D89E"/>
+  </linearGradient>
+  <linearGradient id="cr-sofa" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3C9D90"/><stop offset="1" stop-color="#1F6C68"/>
+  </linearGradient>
+  <linearGradient id="cr-cat" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F6A651"/><stop offset="1" stop-color="#DD732B"/>
+  </linearGradient>
+  <pattern id="cr-floor" width="140" height="80" patternUnits="userSpaceOnUse" patternTransform="skewX(-34)">
+    <rect width="140" height="80" fill="#E9C48E"/>
+    <rect width="70" height="40" fill="#D58E60"/>
+    <rect x="70" y="40" width="70" height="40" fill="#D58E60"/>
+  </pattern>
+  
+    <filter id="cat-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="cat-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="cat-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  
+  <rect width="720" height="960" fill="url(#cr-wall)"/>
+  <path d="M0 0 H720 V360 L0 520 Z" fill="#FFE8B6" opacity="0.2"/>
+
+  <!-- 窗与光 -->
+  <rect x="412" y="84" width="252" height="288" rx="18" fill="url(#cr-sky)" stroke="#FFF7E4" stroke-width="14"/>
+  <path d="M538 84 V372 M412 228 H664" stroke="#FFF7E4" stroke-width="10"/>
+  <circle cx="596" cy="152" r="32" fill="#FFF4C8" opacity="0.92"/>
+  <g fill="#FFFDF6" opacity="0.9">
+    <circle cx="462" cy="310" r="30"/><circle cx="492" cy="296" r="39"/><circle cx="524" cy="312" r="28"/><rect x="448" y="310" width="90" height="30" rx="15"/>
+  </g>
+  <path d="M352 96 Q320 170 372 238 Q334 310 360 392 L402 392 L402 96 Z" fill="#FFF4DA" opacity="0.82"/>
+  <path d="M360 100 Q344 170 378 236" fill="none" stroke="#DAB77B" stroke-width="4" opacity="0.65"/>
+  <path d="M418 372 L720 372 L720 960 H250 Z" fill="#FFF4C8" opacity="0.13"/>
+
+  <!-- 墙上挂画 -->
+  <g transform="translate(84 120)">
+    <rect width="102" height="128" rx="8" fill="#FFF4DE" stroke="#C5854F" stroke-width="8"/>
+    <circle cx="51" cy="62" r="27" fill="#F1A452"/>
+    <path d="M27 48 L31 21 L50 40 Z M52 40 L72 21 L75 50 Z" fill="#F1A452"/>
+    <circle cx="41" cy="64" r="3.5" fill="#4D2A19"/><circle cx="62" cy="64" r="3.5" fill="#4D2A19"/>
+    <path d="M46 74 Q52 80 58 74" fill="none" stroke="#4D2A19" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(218 164) rotate(4)">
+    <rect width="78" height="96" rx="7" fill="#FFF4DE" stroke="#C5854F" stroke-width="7"/>
+    <path d="M24 62 C10 44 26 26 39 42 C52 26 68 44 54 62 L39 77 Z" fill="#E97552"/>
+  </g>
+  <g transform="translate(90 284) rotate(-4)">
+    <rect width="132" height="52" rx="8" fill="#2B7E76"/>
+    <path d="M22 28 H110 M34 18 V38 M55 18 V38 M76 18 V38 M97 18 V38" stroke="#B9E2CC" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <!-- 绿植 -->
+  <g transform="translate(42 442)">
+    <path d="M34 154 Q28 82 52 0 M38 116 Q4 80 -12 48 M40 82 Q74 46 94 24" fill="none" stroke="#255B42" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="-4" cy="48" rx="38" ry="19" fill="#34765A" transform="rotate(-34 -4 48)"/>
+    <ellipse cx="24" cy="54" rx="38" ry="18" fill="#3D8968" transform="rotate(-68 24 54)"/>
+    <ellipse cx="62" cy="31" rx="37" ry="18" fill="#2F7254" transform="rotate(-24 62 31)"/>
+    <ellipse cx="73" cy="72" rx="34" ry="16" fill="#4F9A72" transform="rotate(22 73 72)"/>
+    <ellipse cx="5" cy="93" rx="36" ry="17" fill="#43876B" transform="rotate(12 5 93)"/>
+    <ellipse cx="49" cy="121" rx="33" ry="16" fill="#337758" transform="rotate(-18 49 121)"/>
+    <path d="M6 146 H76 L65 236 H17 Z" fill="#D1714B"/>
+    <rect x="1" y="140" width="80" height="15" rx="6" fill="#E28B61"/>
+    <path d="M19 161 L28 236 M64 161 L54 236" stroke="#AF533A" stroke-width="4" opacity="0.55"/>
+  </g>
+
+  <!-- 地板 -->
+  <rect x="0" y="650" width="720" height="310" fill="url(#cr-floor)"/>
+  <rect x="0" y="646" width="720" height="12" fill="#9C6B4A" opacity="0.35"/>
+  <ellipse cx="360" cy="842" rx="314" ry="114" fill="#F8E2B4" opacity="0.55"/>
+  <ellipse cx="360" cy="842" rx="286" ry="96" fill="none" stroke="#B16D4B" stroke-width="4" stroke-dasharray="20 14" opacity="0.45"/>
+
+  <!-- 沙发 -->
+  <g transform="translate(68 454)">
+    <rect x="28" y="32" width="530" height="202" rx="74" fill="url(#cr-sofa)"/>
+    <rect x="14" y="164" width="554" height="128" rx="54" fill="#2B8178"/>
+    <rect x="-18" y="126" width="102" height="170" rx="46" fill="#236B65"/>
+    <rect x="530" y="126" width="102" height="170" rx="46" fill="#236B65"/>
+    <rect x="36" y="186" width="242" height="76" rx="32" fill="#368E83"/>
+    <rect x="282" y="186" width="244" height="76" rx="32" fill="#389286"/>
+    <rect x="21" y="42" width="256" height="144" rx="58" fill="#369488"/>
+    <rect x="290" y="42" width="256" height="144" rx="58" fill="#338E83"/>
+    <rect x="0" y="284" width="18" height="40" rx="5" fill="#3F2E28"/>
+    <rect x="556" y="284" width="18" height="40" rx="5" fill="#3F2E28"/>
+    <g transform="translate(472 46) rotate(8)">
+      <rect width="92" height="84" rx="22" fill="#E97A5B"/>
+      <path d="M20 54 Q46 24 72 54" fill="none" stroke="#FFD3B5" stroke-width="4" opacity="0.8" stroke-linecap="round"/>
+      <circle cx="46" cy="54" r="8" fill="#FFD3B5" opacity="0.85"/>
+    </g>
+    <g transform="translate(38 72) rotate(-8)">
+      <rect width="86" height="76" rx="20" fill="#F5E4BC"/>
+      <path d="M18 48 Q43 22 68 48 Q43 66 18 48 Z" fill="#E4A45F" opacity="0.8"/>
+      <circle cx="42" cy="44" r="5" fill="#7A4B2B"/>
+    </g>
+  </g>
+
+  <!-- 橘猫 -->
+  <g transform="translate(252 462)">
+    <ellipse cx="170" cy="170" rx="160" ry="18" fill="#164A49" opacity="0.35"/>
+    <path d="M288 122 C372 126 414 88 390 22" fill="none" stroke="#E37E33" stroke-width="42" stroke-linecap="round"/>
+    <path d="M392 48 C393 31 391 19 384 8" fill="none" stroke="#FFE3B2" stroke-width="34" stroke-linecap="round"/>
+    <ellipse cx="174" cy="105" rx="158" ry="78" fill="url(#cr-cat)"/>
+    <path d="M140 36 Q152 68 140 96 M194 32 Q207 62 196 92 M244 38 Q258 68 246 98" fill="none" stroke="#BC5C23" stroke-width="13" opacity="0.8" stroke-linecap="round"/>
+    <ellipse cx="55" cy="64" rx="64" ry="58" fill="#F4A34F"/>
+    <path d="M8 32 L2 -18 Q33 -10 47 22 Z" fill="#F4A34F"/>
+    <path d="M65 20 Q92 -12 112 24 L87 48 Z" fill="#F4A34F"/>
+    <path d="M10 22 L10 -1 L29 19 Z" fill="#F7C7A0"/>
+    <path d="M79 21 Q92 6 101 26 L84 37 Z" fill="#F7C7A0"/>
+    <path d="M44 9 Q54 28 45 48 M75 10 Q84 28 77 46" fill="none" stroke="#B65A22" stroke-width="8" stroke-linecap="round" opacity="0.86"/>
+    <ellipse cx="52" cy="78" rx="24" ry="17" fill="#FFE3B8"/>
+    <ellipse cx="91" cy="79" rx="18" ry="14" fill="#FFE3B8" opacity="0.85"/>
+    <path d="M30 65 Q42 73 53 65 M74 65 Q85 73 96 65" fill="none" stroke="#5D3520" stroke-width="5" stroke-linecap="round"/>
+    <path d="M59 80 L68 85 L60 90 Z" fill="#D36E54"/>
+    <path d="M62 90 Q55 99 48 96 M63 90 Q71 99 79 95" fill="none" stroke="#8B5738" stroke-width="3" stroke-linecap="round"/>
+    <path d="M34 86 L-2 82 M35 93 L1 102 M103 86 L140 78 M103 94 L138 105" fill="none" stroke="#FFE6C2" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <path d="M17 128 Q17 154 42 157 H84 Q70 138 62 122 Z" fill="#F3A04C"/>
+    <path d="M48 132 L45 157 M68 134 L71 157" stroke="#C66A2A" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="48" cy="160" rx="27" ry="15" fill="#FFE3B8"/>
+    <ellipse cx="81" cy="160" rx="25" ry="15" fill="#FFE3B8"/>
+    <path d="M34 156 Q47 164 59 155 M72 156 Q82 164 93 155" fill="none" stroke="#9B6B49" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="68" cy="165" r="7" fill="#E98972" opacity="0.6"/>
+  </g>
+  <!-- 小桌与热茶 -->
+  <g transform="translate(50 764)">
+    <ellipse cx="118" cy="91" rx="154" ry="22" fill="#8A4F37" opacity="0.28"/>
+    <ellipse cx="118" cy="26" rx="170" ry="45" fill="#A96446"/>
+    <ellipse cx="118" cy="17" rx="170" ry="45" fill="#F2D9A9"/>
+    <rect x="216" y="192" width="16" height="-150" fill="#9B5D3D"/>
+    <g transform="translate(60 0)">
+      <ellipse cx="40" cy="40" rx="48" ry="14" fill="#B56544"/>
+      <path d="M4 18 Q8 43 40 45 Q72 43 76 18 Z" fill="#FFF7E6"/>
+      <path d="M76 22 Q100 20 88 37 Q82 44 70 38" fill="none" stroke="#FFF7E6" stroke-width="8"/>
+      <ellipse cx="40" cy="18" rx="36" ry="9" fill="#7A482D"/>
+      <path d="M26 4 C14 -8 38 -14 27 -28 M48 4 C37 -10 62 -16 51 -32" fill="none" stroke="#FFF8E8" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(164 10)">
+      <ellipse cx="32" cy="32" rx="36" ry="11" fill="#4E8F86"/>
+      <path d="M2 15 Q6 36 32 38 Q58 36 62 15 Z" fill="#B8DED1"/>
+    </g>
+  </g>
+  <!-- 爪印 -->
+  <g fill="#9C623F" opacity="0.35">
+    <circle cx="622" cy="720" r="11"/><circle cx="600" cy="700" r="6"/><circle cx="618" cy="690" r="6"/><circle cx="637" cy="692" r="6"/><circle cx="651" cy="709" r="6"/>
+    <circle cx="668" cy="830" r="10" opacity="0.7"/><circle cx="646" cy="813" r="5"/><circle cx="665" cy="803" r="5"/><circle cx="684" cy="808" r="5"/><circle cx="694" cy="825" r="5"/>
+  </g>
+  
+  <rect width="720" height="960" filter="url(#cat-grain)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#1f3d37"/>
+  <circle cx="49" cy="15" r="9" fill="#e9643f"/>
+  <text x="12" y="45" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#f8f1e5">幕</text>
+</svg>

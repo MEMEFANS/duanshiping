@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <defs>
+    
+  <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#140F33"/><stop offset="0.32" stop-color="#4F2469"/><stop offset="0.58" stop-color="#C54662"/><stop offset="0.77" stop-color="#FF8A4F"/><stop offset="1" stop-color="#FFC16E"/>
+  </linearGradient>
+  <linearGradient id="ss-sun" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF1A8"/><stop offset="0.55" stop-color="#FFA154"/><stop offset="1" stop-color="#FF5B47"/>
+  </linearGradient>
+  <linearGradient id="ss-ground" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#291742"/><stop offset="1" stop-color="#0C0A1C"/>
+  </linearGradient>
+  <linearGradient id="ss-sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FF9C64" stop-opacity="0.55"/><stop offset="0.35" stop-color="#9D3E61" stop-opacity="0.5"/><stop offset="1" stop-color="#241336" stop-opacity="0"/>
+  </linearGradient>
+  
+    <filter id="sunset-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="sunset-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="sunset-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  
+  <rect width="720" height="960" fill="url(#ss-sky)"/>
+  <circle cx="64" cy="80" r="1.8" fill="#FFF4D9" opacity="0.8"/><circle cx="140" cy="150" r="1.2" fill="#FFF4D9" opacity="0.6"/><circle cx="240" cy="70" r="1.4" fill="#FFF4D9" opacity="0.75"/><circle cx="346" cy="135" r="1" fill="#FFF4D9" opacity="0.5"/><circle cx="450" cy="65" r="1.6" fill="#FFF4D9" opacity="0.8"/><circle cx="592" cy="110" r="1.3" fill="#FFF4D9" opacity="0.75"/><circle cx="650" cy="200" r="1.1" fill="#FFF4D9" opacity="0.55"/><circle cx="88" cy="260" r="1.3" fill="#FFF4D9" opacity="0.45"/><circle cx="520" cy="300" r="1.2" fill="#FFF4D9" opacity="0.5"/><circle cx="390" cy="215" r="1.4" fill="#FFF4D9" opacity="0.6"/>
+  <!-- 带环行星 -->
+  <g transform="translate(132 142) rotate(-24)">
+    <ellipse rx="64" ry="18" fill="none" stroke="#FFD2A6" stroke-width="6" opacity="0.55"/>
+    <circle r="34" fill="#EFB26D"/>
+    <circle r="34" fill="url(#sunset-sun)" opacity="0.45"/>
+    <path d="M-50 0 H50" stroke="#7B3C65" stroke-width="5" opacity="0.6"/>
+    <path d="M0 -48 V-28 M0 48 V28" stroke="#FFD2A6" stroke-width="4" opacity="0.75"/>
+  </g>
+  <!-- 巨大落日 -->
+  <circle cx="386" cy="622" r="276" fill="#FF9A5A" opacity="0.25" filter="url(#sunset-glow)"/>
+  <circle cx="386" cy="622" r="218" fill="url(#ss-sun)"/>
+  <g fill="#7F2C64" opacity="0.62">
+    <rect x="160" y="646" width="452" height="10" rx="5"/>
+    <rect x="160" y="675" width="452" height="14" rx="7"/>
+    <rect x="160" y="710" width="452" height="18" rx="9"/>
+    <rect x="160" y="750" width="452" height="22" rx="11"/>
+  </g>
+  <!-- 星环轨道 -->
+  <path d="M40 690 Q360 510 690 596" fill="none" stroke="#FFE0B4" stroke-width="2.2" opacity="0.5"/>
+  <path d="M72 748 Q382 618 694 682" fill="none" stroke="#FFE0B4" stroke-width="1.2" opacity="0.38" stroke-dasharray="4 12"/>
+  <circle cx="602" cy="590" r="5" fill="#FFE6C4"/>
+  <circle cx="148" cy="652" r="8" fill="#FFD3A6"/>
+  <circle cx="130" cy="644" r="2" fill="#FFD3A6" opacity="0.6"/>
+  <!-- 海面 -->
+  <rect x="0" y="742" width="720" height="218" fill="url(#ss-sea)"/>
+  <g stroke="#FFD1A6" stroke-linecap="round" opacity="0.55">
+    <path d="M80 784 H136 M180 798 H250 M438 788 H520 M566 810 H634" stroke-width="2"/>
+    <path d="M50 822 H104 M276 838 H352 M470 830 H548" stroke-width="1.6" opacity="0.7"/>
+    <path d="M112 856 H180 M572 854 H622" stroke-width="1.2" opacity="0.5"/>
+  </g>
+  <!-- 云鲸 -->
+  <g transform="translate(256 300)" opacity="0.22">
+    <path d="M0 26 C26 -8 92 -16 130 8 C150 20 160 24 176 20 C168 34 170 44 184 54 C158 52 148 48 128 60 C88 86 28 76 0 26 Z" fill="#FFE9D6"/>
+    <path d="M70 52 Q150 60 184 54" fill="none" stroke="#8B3A66" stroke-width="2"/>
+    <circle cx="36" cy="30" r="4" fill="#5A2A61"/>
+  </g>
+  <circle cx="250" cy="300" r="4" fill="#FFD7AA" opacity="0.35"/><circle cx="274" cy="322" r="3" fill="#FFD7AA" opacity="0.35"/><circle cx="232" cy="340" r="2.4" fill="#FFD7AA" opacity="0.35"/><circle cx="290" cy="358" r="2" fill="#FFD7AA" opacity="0.35"/>
+
+  <!-- 地表 -->
+  <path d="M0 810 Q120 770 248 810 Q370 850 470 820 L720 760 V960 H0 Z" fill="url(#ss-ground)"/>
+  <path d="M430 836 Q560 742 720 692 V960 H360 Z" fill="#120D27"/>
+  <path d="M430 836 Q560 748 720 700" fill="none" stroke="#B47172" stroke-width="3" opacity="0.45"/>
+  <ellipse cx="150" cy="876" rx="78" ry="13" fill="#34204A" opacity="0.8"/>
+  <ellipse cx="102" cy="902" rx="36" ry="8" fill="#26163B"/>
+  <ellipse cx="610" cy="865" rx="32" ry="7" fill="#2E1B45"/>
+  <!-- 宇航员 -->
+  <g transform="translate(475 700)">
+    <ellipse cx="62" cy="168" rx="72" ry="11" fill="#050611" opacity="0.55"/>
+    <rect x="62" y="84" width="46" height="62" rx="13" fill="#C5B5B3"/>
+    <rect x="70" y="92" width="14" height="30" rx="6" fill="#FF8A5A" opacity="0.8"/>
+    <path d="M34 102 Q24 126 35 156 L69 156 L70 116 Q62 91 34 102 Z" fill="#E9D8CE"/>
+    <path d="M61 114 Q93 122 113 152 L139 146 Q127 106 86 92 Z" fill="#F3E3D8"/>
+    <circle cx="42" cy="78" r="29" fill="#F7E8DA"/>
+    <circle cx="35" cy="79" r="21" fill="#1B1A36"/>
+    <path d="M19 70 Q27 56 43 58" fill="none" stroke="#FFC594" stroke-width="4" stroke-linecap="round"/>
+    <path d="M36 114 Q58 110 78 120" fill="none" stroke="#B8897F" stroke-width="2.5" opacity="0.65"/>
+    <path d="M82 100 Q70 112 72 130" fill="none" stroke="#D6A090" stroke-width="3" opacity="0.5"/>
+    <path d="M136 147 L150 149 L150 160 L133 158 Z" fill="#F3E3DA"/>
+    <path d="M43 156 L36 164 H83 L74 156 Z" fill="#C9B6B2"/>
+  </g>
+  <!-- 小机器人 -->
+  <g transform="translate(180 810)">
+    <ellipse cx="26" cy="62" rx="38" ry="7" fill="#090916" opacity="0.6"/>
+    <line x1="28" y1="0" x2="28" y2="18" stroke="#E8B46F" stroke-width="3"/>
+    <circle cx="28" cy="0" r="5" fill="#FFAB61"/>
+    <rect x="0" y="18" width="56" height="34" rx="11" fill="#5A3D5F"/>
+    <rect x="8" y="25" width="40" height="15" rx="7" fill="#171127"/>
+    <circle cx="21" cy="32" r="4" fill="#FFD071"/>
+    <circle cx="37" cy="32" r="4" fill="#FFD071"/>
+    <rect x="13" y="50" width="10" height="12" rx="4" fill="#3B2A4D"/>
+    <rect x="34" y="50" width="10" height="12" rx="4" fill="#3B2A4D"/>
+    <path d="M56 28 L72 22 L71 40 L56 40" fill="#533956"/>
+    <circle cx="74" cy="21" r="3" fill="#FFC672"/>
+  </g>
+  <!-- 前景草 -->
+  <g stroke="#080A17" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <path d="M28 960 Q38 900 24 854 M44 960 Q52 894 72 860 M584 960 Q570 908 586 860 M610 960 Q632 896 614 862 M670 960 Q650 892 676 846 M702 960 Q708 918 690 890"/>
+  </g>
+  
+  <rect width="720" height="960" filter="url(#sunset-grain)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

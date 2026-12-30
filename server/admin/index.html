@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>共幕 · 本地管理后台</title>
+  <link rel="icon" href="/admin/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="brand brand--login" aria-label="共幕 Gongmu">
+        <span class="brand-mark" aria-hidden="true">幕</span>
+        <span class="brand-text">共幕 <small>Gongmu</small></span>
+      </div>
+      <p class="eyebrow">LOCAL ADMIN / OPS CONSOLE</p>
+      <h1 id="login-title" class="login-title">本地管理后台 <span class="title-sep">/</span> 运维控制台</h1>
+      <p class="login-lead">仅授权的管理员可查看运营数据与处理审核。登录由服务器 OTP 验证，不使用前端口令。</p>
+
+      <div id="admin-config-notice" class="notice notice--warning" role="status" hidden></div>
+
+      <form id="phone-form" class="form-stack" novalidate>
+        <div class="field">
+          <label for="phone-input">管理员手机号</label>
+          <input id="phone-input" class="input" name="phone" type="tel" inputmode="numeric"
+                 autocomplete="tel" maxlength="11" placeholder="11 位中国大陆手机号" required>
+        </div>
+        <button id="phone-submit" class="btn btn--primary btn--block" type="submit">发送验证码</button>
+      </form>
+
+      <form id="otp-form" class="form-stack" novalidate hidden>
+        <p class="form-note">验证码已发送至 <strong id="otp-phone-display"></strong></p>
+        <div class="field">
+          <label for="otp-input">6 位短信验证码</label>
+          <input id="otp-input" class="input input--code" name="code" type="text" inputmode="numeric"
+                 autocomplete="one-time-code" maxlength="6" placeholder="······" required>
+        </div>
+        <div class="form-actions">
+          <button id="otp-submit" class="btn btn--primary" type="submit">验证并进入</button>
+          <button id="otp-back" class="btn btn--ghost" type="button">更换手机号</button>
+        </div>
+        <button id="otp-resend" class="link-button" type="button">重新发送验证码</button>
+      </form>
+
+      <div id="dev-code-hint" class="notice notice--info" hidden>
+        <strong>开发提示</strong>
+        <span id="dev-code-text"></span>
+      </div>
+      <div id="login-message" class="notice" role="alert" hidden></div>
+
+      <div class="login-foot">
+        <span>服务器 OTP 登录</span>
+        <span>同源静态资源 · 无外部 CDN</span>
+      </div>
+    </div>
+    <noscript>
+      <div class="noscript-note">管理后台需要启用 JavaScript 才能登录和使用。</div>
+    </noscript>
+  </div>
+
+  <div id="console-view" class="console" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="管理后台导航">
+      <div class="brand" aria-label="共幕 Gongmu">
+        <span class="brand-mark" aria-hidden="true">幕</span>
+        <span class="brand-text">共幕 <small>Gongmu</small></span>
+      </div>
+      <p class="sidebar-caption">运维控制台</p>
+
+      <nav class="nav-list" aria-label="功能分区">
+        <button class="nav-item is-active" type="button" data-section="overview">
+          <span class="nav-glyph" aria-hidden="true">01</span><span>概览</span>
+        </button>
+        <button class="nav-item" type="button" data-section="projects">
+          <span class="nav-glyph" aria-hidden="true">02</span><span>项目审核</span>
+        </button>
+        <button class="nav-item" type="button" data-section="reports">
+          <span class="nav-glyph" aria-hidden="true">03</span><span>举报处理</span>
+        </button>
+        <button class="nav-item" type="button" data-section="moderation">
+          <span class="nav-glyph" aria-hidden="true">04</span><span>内容审核队列</span>
+        </button>
+        <button class="nav-item" type="button" data-section="operations">
+          <span class="nav-glyph" aria-hidden="true">05</span><span>运营配置</span>
+        </button>
+        <button class="nav-item" type="button" data-section="users">
+          <span class="nav-glyph" aria-hidden="true">06</span><span>用户管理</span>
+        </button>
+        <button class="nav-item" type="button" data-section="audit">
+          <span class="nav-glyph" aria-hidden="true">07</span><span>管理员审计</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="operator">
+          <span id="operator-avatar" class="operator-avatar" aria-hidden="true">管</span>
+          <div class="operator-copy">
+            <strong id="operator-name">管理员</strong>
+            <span>已通过管理员 OTP 验证</span>
+          </div>
+        </div>
+        <button id="logout-button" class="btn btn--ghost-light btn--block" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+          <span aria-hidden="true">☰</span><span>菜单</span>
+        </button>
+        <div class="topbar-heading">
+          <p class="eyebrow">共幕 · Gongmu</p>
+          <h1 id="section-title">概览</h1>
+        </div>
+        <button id="refresh-button" class="btn btn--ghost btn--sm" type="button">刷新当前页</button>
+      </header>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <section id="section-loading" class="state-panel" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>正在载入控制台数据…</p>
+        </section>
+        <section id="section-error" class="state-panel state-panel--error" role="alert" hidden>
+          <p id="section-error-message"></p>
+          <button id="retry-button" class="btn btn--primary btn--sm" type="button">重试</button>
+        </section>
+        <section id="section-content" class="section-content" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

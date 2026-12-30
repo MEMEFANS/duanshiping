@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <defs>
+    
+  <linearGradient id="fc-bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#071C20"/><stop offset="0.52" stop-color="#174345"/><stop offset="1" stop-color="#071619"/>
+  </linearGradient>
+  <linearGradient id="fc-mountain" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1C5656"/><stop offset="1" stop-color="#0C2B2D"/>
+  </linearGradient>
+  <radialGradient id="fc-moon" cx="0.42" cy="0.4" r="0.7">
+    <stop offset="0" stop-color="#F5F0D2"/><stop offset="1" stop-color="#AEC9BA"/>
+  </radialGradient>
+  <linearGradient id="fc-gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFD889"/><stop offset="1" stop-color="#D88D43"/>
+  </linearGradient>
+  <radialGradient id="fc-warm" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFCB7A" stop-opacity="0.8"/><stop offset="1" stop-color="#FF9B45" stop-opacity="0"/>
+  </radialGradient>
+  
+    <filter id="fog-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="fog-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="fog-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  
+  <rect width="720" height="960" fill="url(#fc-bg)"/>
+  <circle cx="80" cy="96" r="1.6" fill="#FFF4D9" opacity="0.6"/><circle cx="170" cy="180" r="1.2" fill="#FFF4D9" opacity="0.45"/><circle cx="270" cy="82" r="1.7" fill="#FFF4D9" opacity="0.6"/><circle cx="380" cy="150" r="1.2" fill="#FFF4D9" opacity="0.4"/><circle cx="650" cy="120" r="1.4" fill="#FFF4D9" opacity="0.5"/><circle cx="620" cy="310" r="1.2" fill="#FFF4D9" opacity="0.4"/>
+  <circle cx="536" cy="168" r="130" fill="#C9E4D5" opacity="0.22" filter="url(#fog-glow)"/>
+  <circle cx="536" cy="168" r="98" fill="url(#fc-moon)"/>
+  <circle cx="505" cy="137" r="22" fill="#7D9F98" opacity="0.14"/>
+  <circle cx="566" cy="194" r="16" fill="#7D9F98" opacity="0.13"/>
+  <path d="M34 520 L138 428 L194 467 L296 360 L390 443 L470 390 L555 459 L646 379 L720 442 L720 720 L0 720 Z" fill="#194648" opacity="0.75"/>
+  <path d="M0 570 L84 501 L175 540 L275 448 L365 528 L470 488 L590 557 L720 495 L720 760 L0 760 Z" fill="url(#fc-mountain)"/>
+  <g opacity="0.5" fill="#B7D5CC">
+    <ellipse cx="140" cy="560" rx="220" ry="30" filter="url(#fog-blur)"/>
+    <ellipse cx="590" cy="610" rx="250" ry="34" filter="url(#fog-blur)"/>
+    <ellipse cx="300" cy="675" rx="310" ry="26" filter="url(#fog-blur)"/>
+  </g>
+
+  <!-- 楼阁 -->
+  <g>
+    <path d="M320 228 V276" stroke="#B18A55" stroke-width="5"/>
+    <circle cx="320" cy="224" r="8" fill="#D6B476"/>
+    <path d="M260 305 Q320 286 380 305 L356 320 H284 Z" fill="#23494A" stroke="#9A7A4D" stroke-width="2"/>
+    <rect x="292" y="318" width="56" height="46" fill="#112C2F"/>
+    <rect x="304" y="329" width="10" height="19" rx="4" fill="#FFC96D"/>
+    <rect x="326" y="329" width="10" height="19" rx="4" fill="#FFC96D"/>
+    <path d="M226 365 Q320 339 414 365 L388 389 H252 Z" fill="#22494A" stroke="#A28758" stroke-width="2"/>
+    <path d="M242 366 Q320 346 398 366" fill="none" stroke="#7E9B87" stroke-width="3" opacity="0.5"/>
+    <rect x="270" y="386" width="100" height="55" fill="#102C30"/>
+    <rect x="286" y="401" width="10" height="22" rx="4" fill="#FFC96D" opacity="0.95"/><rect x="311" y="401" width="10" height="22" rx="4" fill="#FFC96D" opacity="0.95"/><rect x="336" y="401" width="10" height="22" rx="4" fill="#FFC96D" opacity="0.95"/><rect x="358" y="401" width="10" height="22" rx="4" fill="#FFC96D" opacity="0.95"/>
+    <path d="M196 438 Q320 405 444 438 L414 464 H226 Z" fill="#22494A" stroke="#A28758" stroke-width="2"/>
+    <rect x="246" y="460" width="148" height="68" fill="#102A2D"/>
+    <rect x="264" y="477" width="12" height="27" rx="5" fill="#FFC96D" opacity="0.95"/><rect x="295" y="477" width="12" height="27" rx="5" fill="#FFC96D" opacity="0.95"/><rect x="326" y="477" width="12" height="27" rx="5" fill="#FFC96D" opacity="0.95"/><rect x="357" y="477" width="12" height="27" rx="5" fill="#FFC96D" opacity="0.95"/>
+    <path d="M170 526 Q320 486 470 526 L432 557 H208 Z" fill="#204648" stroke="#A28758" stroke-width="2"/>
+    <rect x="220" y="553" width="200" height="85" fill="#0E272A"/>
+    <rect x="241" y="573" width="13" height="31" rx="5" fill="#FFC96D" opacity="0.92"/><rect x="274" y="573" width="13" height="31" rx="5" fill="#FFC96D" opacity="0.92"/><rect x="307" y="573" width="13" height="31" rx="5" fill="#FFC96D" opacity="0.92"/><rect x="340" y="573" width="13" height="31" rx="5" fill="#FFC96D" opacity="0.92"/><rect x="373" y="573" width="13" height="31" rx="5" fill="#FFC96D" opacity="0.92"/>
+    <path d="M134 642 Q320 588 506 642 L456 680 H184 Z" fill="#1F4345" stroke="#A28758" stroke-width="2"/>
+    <path d="M162 638 Q320 598 478 638" fill="none" stroke="#8BA28B" stroke-width="3" opacity="0.45"/>
+    <rect x="206" y="678" width="228" height="22" fill="#0D2326"/>
+  </g>
+  <circle cx="320" cy="520" r="200" fill="url(#fc-warm)" opacity="0.32"/>
+  <!-- 两侧坊市 -->
+  <g fill="#0A1D20">
+    <rect x="18" y="652" width="116" height="112"/>
+    <path d="M2 652 Q76 612 150 652 L133 671 H19 Z" fill="#173A3B"/>
+    <rect x="576" y="626" width="138" height="140"/>
+    <path d="M550 626 Q646 578 738 626 L708 650 H580 Z" fill="#173A3B"/>
+  </g>
+  <rect x="44" y="683" width="11" height="19" rx="4" fill="#FFC36B" opacity="0.8"/><rect x="86" y="683" width="11" height="19" rx="4" fill="#FFC36B" opacity="0.8"/><rect x="612" y="656" width="11" height="19" rx="4" fill="#FFC36B" opacity="0.8"/><rect x="655" y="656" width="11" height="19" rx="4" fill="#FFC36B" opacity="0.8"/><rect x="688" y="690" width="11" height="19" rx="4" fill="#FFC36B" opacity="0.8"/>
+  <path d="M0 724 Q300 680 720 724 V960 H0 Z" fill="#061417"/>
+  <path d="M394 846 Q570 764 720 790 V960 H352 Z" fill="#081B1D"/>
+  <path d="M396 846 Q580 772 720 798" fill="none" stroke="#7F6846" stroke-width="5" opacity="0.75"/>
+  <path d="M408 865 Q580 795 720 820" fill="none" stroke="#213E3D" stroke-width="2" opacity="0.8"/>
+  <path d="M0 874 Q164 814 342 866 V960 H0 Z" fill="#07171A"/>
+  <path d="M0 874 Q164 818 342 868" fill="none" stroke="#755E40" stroke-width="4" opacity="0.65"/>
+
+  <!-- 白狐 -->
+  <g transform="translate(484 606) scale(1.15)">
+    <path d="M56 157 C122 156 164 112 156 68 C150 38 125 26 108 42 C96 54 105 69 119 67 C136 64 135 99 104 119 C81 134 56 135 35 137 Z" fill="#DCE8DF" opacity="0.95"/>
+    <path d="M43 82 C25 112 25 150 48 164 H103 C95 137 93 110 80 84 Z" fill="#E7EFE5"/>
+    <circle cx="47" cy="69" r="28" fill="#E9F0E5"/>
+    <path d="M24 53 L20 20 L47 43 Z" fill="#E9F0E5"/>
+    <path d="M53 42 L74 21 L75 55 Z" fill="#E9F0E5"/>
+    <path d="M27 49 L25 31 L40 43 Z" fill="#D29B70"/>
+    <path d="M58 43 L72 30 L73 50 Z" fill="#D29B70"/>
+    <path d="M20 68 L-16 77 L23 86 Z" fill="#E9F0E5"/>
+    <circle cx="34" cy="65" r="3.6" fill="#102D30"/>
+    <path d="M27 59 Q34 55 41 60" fill="none" stroke="#8E8D77" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-14" cy="77" r="3.5" fill="#102D30"/>
+    <path d="M21 89 Q32 95 44 89" fill="none" stroke="#A2ACA0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M88 99 C94 117 92 140 103 159" fill="none" stroke="#B9CBC1" stroke-width="4" opacity="0.65" stroke-linecap="round"/>
+    <path d="M61 133 L60 162 M85 132 L86 162" stroke="#CBD9D0" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <circle cx="447" cy="682" r="4" fill="#D9F878"/>
+  <g opacity="0.9">
+    <path d="M548 780 V728" stroke="#B47D52" stroke-width="4"/>
+    <ellipse cx="548" cy="798" rx="38" ry="50" fill="#E6A14D"/>
+    <ellipse cx="548" cy="798" rx="26" ry="38" fill="#FFD083" opacity="0.8"/>
+    <rect x="532" y="716" width="32" height="11" rx="3" fill="#8D5736"/>
+    <rect x="532" y="848" width="32" height="9" rx="3" fill="#8D5736"/>
+    <path d="M548 858 V900 M540 900 V878 M556 900 V878" stroke="#B0472D" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 飞鸟 -->
+  <path d="M280 236 q8 -9 16 0 q8 -9 16 0" transform="scale(0.8)" fill="none" stroke="#C6D4C2" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/><path d="M310 265 q8 -9 16 0 q8 -9 16 0" transform="scale(0.55)" fill="none" stroke="#C6D4C2" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/><path d="M250 280 q8 -9 16 0 q8 -9 16 0" transform="scale(0.6)" fill="none" stroke="#C6D4C2" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
+  <!-- 近景雾 -->
+  <ellipse cx="340" cy="726" rx="390" ry="42" fill="#C9E7DC" opacity="0.12" filter="url(#fog-blur)"/>
+  <ellipse cx="80" cy="800" rx="260" ry="34" fill="#BFE3D8" opacity="0.09" filter="url(#fog-blur)"/>
+  
+  <rect width="720" height="960" filter="url(#fog-grain)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,6 @@
+.env
+data/*.sqlite*
+exports/
+logs/
+*.log
+coverage/
